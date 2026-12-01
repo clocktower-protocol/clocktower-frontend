@@ -133,8 +133,19 @@ const CreateSubForm: React.FC<CreateSubFormProps> = (props) => {
 
     const amountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = event.target.value;
-        const inputAmount = parseEther(inputValue);
-        
+        if (inputValue.trim() === "") {
+            setInvalidAmount(true);
+            return;
+        }
+
+        let inputAmount: bigint;
+        try {
+            inputAmount = parseEther(inputValue);
+        } catch {
+            setInvalidAmount(true);
+            return;
+        }
+
         if (inputAmount > BigInt(0) && inputAmount >= selectedTokenMinimum) {
             setInvalidAmount(false);
             setAmount(inputAmount);

@@ -110,7 +110,10 @@
     "nanoid": ">=3.3.18 <4",
     "follow-redirects": ">=1.16.1 <2",
     "launch-editor": ">=2.14.2 <3",
-    "tinypool": ">=2.1.2 <3"
+    "tinypool": ">=2.1.2 <3",
+    "@reown/appkit": {
+      "semver": ">=7.8.6 <8"
+    }
   },
   "allowScripts": {
     "esbuild": true,

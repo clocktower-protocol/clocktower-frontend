@@ -91,7 +91,15 @@ function renderAccount() {
                 ],
             },
         ],
-        { initialEntries: [`/account/${MOCK_ACCOUNT}`], initialIndex: 0 }
+        {
+            initialEntries: [`/account/${MOCK_ACCOUNT}`],
+            initialIndex: 0,
+            future: {
+                v8_middleware: true,
+                v8_passThroughRequests: true,
+                v8_trailingSlashAwareDataRequests: true,
+            },
+        }
     );
     return render(<RouterProvider router={router} />, {
         includeWagmi: false,

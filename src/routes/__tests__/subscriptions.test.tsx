@@ -166,7 +166,15 @@ function renderSubscriptions(initialEntries: string[] = ['/subscriptions/created
                 ],
             },
         ],
-        { initialEntries, initialIndex: 0 }
+        {
+            initialEntries,
+            initialIndex: 0,
+            future: {
+                v8_middleware: true,
+                v8_passThroughRequests: true,
+                v8_trailingSlashAwareDataRequests: true,
+            },
+        }
     );
     return render(<RouterProvider router={router} />, {
         includeWagmi: false,

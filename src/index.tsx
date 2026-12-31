@@ -75,7 +75,11 @@ const router = createHashRouter([
     ]
   }
 ], {
-  future: {}
+  future: {
+    v8_middleware: true,
+    v8_passThroughRequests: true,
+    v8_trailingSlashAwareDataRequests: true,
+  }
 });
 
 const rootElement = document.getElementById('root');

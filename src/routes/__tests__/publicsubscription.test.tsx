@@ -181,7 +181,15 @@ function renderPublicSubscription() {
                 ],
             },
         ],
-        { initialEntries: ['/public_subscription/subid/1/15'], initialIndex: 0 }
+        {
+            initialEntries: ['/public_subscription/subid/1/15'],
+            initialIndex: 0,
+            future: {
+                v8_middleware: true,
+                v8_passThroughRequests: true,
+                v8_trailingSlashAwareDataRequests: true,
+            },
+        }
     );
     return render(<RouterProvider router={router} />, {
         includeWagmi: false,

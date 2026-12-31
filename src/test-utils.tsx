@@ -68,6 +68,11 @@ const AllTheProviders: React.FC<AllTheProvidersProps> = ({
             ],
             {
                 initialEntries,
+                future: {
+                    v8_middleware: true,
+                    v8_passThroughRequests: true,
+                    v8_trailingSlashAwareDataRequests: true,
+                },
             }
         ), [children, initialEntries]);
         wrappedChildren = <RouterProvider router={router} />;

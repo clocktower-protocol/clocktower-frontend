@@ -291,14 +291,9 @@
 }
 
 /* Make the calendar fill its container */
-.top_level_calendar :global(.fc) {
+.calendar_root {
     height: 100%;
     width: 100%;
-}
-
-/* Make the calendar view fill the container */
-.top_level_calendar :global(.fc-view-harness) {
-    height: calc(100% - 50px) !important; /* Account for header height */
 }
 
 /* Alerts */ 

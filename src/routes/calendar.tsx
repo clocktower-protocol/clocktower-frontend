@@ -1,7 +1,7 @@
 import { useOutletContext, useNavigate } from "react-router";
 import React, { useEffect, useState, useCallback } from 'react';
 import FullCalendar from '@fullcalendar/react';
-import dayGridPlugin from '@fullcalendar/daygrid';
+import dayGridPlugin from '@fullcalendar/react/daygrid';
 import { readContract } from 'wagmi/actions';
 import { useConnection } from "wagmi";
 import { formatEther } from 'viem';
@@ -10,6 +10,8 @@ import { CLOCKTOWERSUB_ABI, TOKEN_LOOKUP, CHAIN_LOOKUP } from "../config";
 import 'bootstrap/dist/css/bootstrap.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import bootstrap5Plugin from '@fullcalendar/bootstrap5';
+import '@fullcalendar/react/skeleton.css';
+import '@fullcalendar/bootstrap5/theme.css';
 import dayjs from 'dayjs';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import isLeapYear from 'dayjs/plugin/isLeapYear';
@@ -29,7 +31,7 @@ interface CalendarEvent {
         dueDay: number;
     };
     date: string;
-    backgroundColor: string;
+    color: string;
 }
 
 const Calendar: React.FC = () => {
@@ -108,7 +110,7 @@ const Calendar: React.FC = () => {
                             title: total + " " + ticker,
                             extendedProps: accountSubscriptions[i].subscription,
                             date: nextEvent.format('YYYY-MM-DD'),
-                            backgroundColor: color
+                            color: color
                         });
                         //increments event by a week for the next two years and saves to array
                         for (let j = 0; j < 105; j++) {
@@ -117,7 +119,7 @@ const Calendar: React.FC = () => {
                                 title: total + " " + ticker,
                                 extendedProps: accountSubscriptions[i].subscription,
                                 date: nextEvent.format('YYYY-MM-DD'),
-                                backgroundColor: color
+                                color: color
                             });
                         }
                         break;
@@ -149,7 +151,7 @@ const Calendar: React.FC = () => {
                             title: total + " " + ticker,
                             extendedProps: accountSubscriptions[i].subscription,
                             date: monthEvent.format('YYYY-MM-DD'),
-                            backgroundColor: color
+                            color: color
                         });
 
                         //increments event by a month for the next two years and saves to array
@@ -159,7 +161,7 @@ const Calendar: React.FC = () => {
                                 title: total + " " + ticker,
                                 extendedProps: accountSubscriptions[i].subscription,
                                 date: monthEvent.format('YYYY-MM-DD'),
-                                backgroundColor: color
+                                color: color
                             });
                         }
                         break;
@@ -228,7 +230,7 @@ const Calendar: React.FC = () => {
                                         title: total + " " + ticker,
                                         extendedProps: accountSubscriptions[i].subscription,
                                         date: quarterEvent.format('YYYY-MM-DD'),
-                                        backgroundColor: color
+                                        color: color
                                     });
                                     break;
                                 }
@@ -265,7 +267,7 @@ const Calendar: React.FC = () => {
                                                 title: total + " " + ticker,
                                                 extendedProps: accountSubscriptions[i].subscription,
                                                 date: quarterEvent.format('YYYY-MM-DD'),
-                                                backgroundColor: color
+                                                color: color
                                             });
                                             break;
                                         }
@@ -295,7 +297,7 @@ const Calendar: React.FC = () => {
                                 title: total + " " + ticker,
                                 extendedProps: accountSubscriptions[i].subscription,
                                 date: yearEvent.format('YYYY-MM-DD'),
-                                backgroundColor: color
+                                color: color
                             });
                         }
                         break;
@@ -357,11 +359,16 @@ const Calendar: React.FC = () => {
     return (
         <div className={styles.top_level_calendar}>
             <FullCalendar
+                className={styles.calendar_root}
                 plugins={[dayGridPlugin, bootstrap5Plugin]}
                 initialView="dayGridMonth"
+                headerToolbar={{
+                    start: 'title',
+                    end: 'today prev,next',
+                }}
+                height="100%"
                 events={eventsArray}
                 eventClick={eventClick}
-                themeSystem="bootstrap5"
                 eventMouseEnter={handleMouseEnter}
                 eventMouseLeave={handleMouseLeave}
             />
